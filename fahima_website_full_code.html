@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Only For You, Fahima</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Georgia,serif;background:linear-gradient(135deg,#ffe5f0,#eee7ff);color:#60445a}
+.hidden{display:none!important}.screen{min-height:100vh;display:grid;place-items:center;padding:20px}
+.gate,.main{width:100%;max-width:950px;background:#ffffffdf;padding:30px;border-radius:25px;box-shadow:0 15px 50px #895d8c25;text-align:center}
+.gate{max-width:500px}h1{font-size:clamp(35px,7vw,54px);color:#a34f79;margin:15px 0}
+.subtitle{font-family:Arial,sans-serif;line-height:1.8;color:#806b7a}
+input[type=password]{width:100%;padding:15px;border:1px solid #edc9db;border-radius:12px;margin:15px 0;text-align:center}
+.primary{background:linear-gradient(120deg,#e58bb5,#9367bd);color:white;border:0;padding:14px 27px;border-radius:30px;cursor:pointer;font-weight:bold}
+.error{color:#c04464;font-family:Arial;margin-top:10px}
+.hero{display:flex;align-items:center;gap:25px;text-align:left;margin:35px 0}.avatar{width:145px;height:145px;border-radius:25px;object-fit:cover;background:#f5dce9;flex-shrink:0}
+.hero h2,.thanks h2{font-size:clamp(29px,5vw,42px);color:#a34f79}.thanks{padding:27px;background:linear-gradient(120deg,#fff0f6,#f3edff);border-radius:20px;line-height:1.9}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:25px}.tile{border:1px solid #efd6e3;background:#fff7fb;padding:20px 8px;border-radius:17px;cursor:pointer;color:#75465f;transition:.25s;font:inherit}.tile:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 10px 25px #b77b9b30}
+.emoji{display:block;font-size:29px;margin-bottom:10px}.footer{margin-top:30px;font-size:11px;letter-spacing:2px}
+.modal{position:fixed;inset:0;z-index:5;background:rgba(28,17,38,.78);display:none;place-items:center;padding:15px;backdrop-filter:blur(8px)}.modal.show{display:grid}
+.scene{position:relative;overflow:hidden;width:min(760px,100%);height:min(620px,90vh);border-radius:28px;background:radial-gradient(circle at 50% 45%,#fff4fa,#d9c5f5 60%,#25213e);box-shadow:0 25px 80px #0008;color:#fff;text-align:center}
+.scene h2{position:relative;z-index:2;margin:35px 15px 5px;font-size:clamp(25px,5vw,42px);text-shadow:0 3px 15px #56345f}
+.scene p{position:relative;z-index:2;margin:8px 20px;font:14px Arial;letter-spacing:.5px}
+.close{position:absolute;z-index:9;right:15px;top:15px;border:1px solid #ffffff80;background:#ffffff25;color:white;border-radius:30px;padding:10px 17px;cursor:pointer}
+.art{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+.float{position:absolute;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 5px 10px #0003)}
+@keyframes float{0%,100%{transform:translateY(25px) rotate(-8deg)}50%{transform:translateY(-30px) rotate(10deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{0%,100%{transform:scale(.85);opacity:.7}50%{transform:scale(1.12);opacity:1}}
+@keyframes rise{from{transform:translateY(120vh) rotate(0);opacity:0}15%{opacity:1}to{transform:translateY(-160px) rotate(360deg);opacity:0}}
+@keyframes bloom{0%{transform:scale(.05) rotate(-30deg);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.5)}50%{opacity:1;transform:scale(1.4)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.flower{font-size:clamp(100px,25vw,190px);animation:bloom 2s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 15px 20px #6e244c70)}
+.orbit{position:absolute;width:260px;height:260px;border:1px solid #fff9;border-radius:50%;animation:spin 12s linear infinite}
+.orbit:before,.orbit:after{content:"✦";position:absolute;color:#fff4b8;font-size:28px}.orbit:before{top:-15px;left:48%}.orbit:after{bottom:-15px;right:48%}
+.rain{position:absolute;bottom:-60px;font-size:26px;animation:rise var(--dur) linear infinite;left:var(--x)}
+.ring{width:240px;height:240px;border:3px solid #fff9;border-radius:50%;position:absolute;animation:pulse 3s infinite}
+.ring:before,.ring:after{content:"";position:absolute;inset:18px;border:2px dashed #fff9;border-radius:50%;animation:spin 12s linear infinite}.ring:after{inset:38px;animation-direction:reverse}
+.big{font-size:clamp(90px,22vw,170px);animation:float 4s ease-in-out infinite;filter:drop-shadow(0 12px 20px #0005)}
+.bubble{position:absolute;border-radius:50%;background:#ffffff35;border:1px solid #fff9;animation:float 4s infinite}
+.stars{position:absolute;color:#fff6b8;font-size:25px;animation:twinkle 1.8s infinite}
+.photo-area{margin-top:25px}.gallery{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:15px}.gallery img{width:100px;height:100px;object-fit:cover;border-radius:12px}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}.hero{flex-direction:column;text-align:center}.gate,.main{padding:22px}.scene{height:82vh}}
+</style>
+</head>
+<body>
+<section class="screen" id="welcome"><div class="gate">
+<p>✦ A LITTLE PLACE MADE FOR YOU ✦</p><h1>Only For You,<br>Fahima</h1>
+<p class="subtitle">Welcome to Rabbi's Website.<br>A small collection of thoughtful notes, cheerful moments and little surprises.</p>
+<input type="password" id="password" placeholder="Enter Your Password" onkeydown="if(event.key==='Enter')openSite()">
+<button class="primary" onclick="openSite()">Open Website ↗</button><div class="error" id="error"></div>
+</div></section>
+<main class="screen hidden" id="inside"><div class="main">
+<p>✦ RABBI'S LITTLE CORNER ✦</p><div class="hero">
+<img class="avatar" id="profile" src="images/rabbi.jpg" alt="Rabbi">
+<div><h2>Hello, Fahima!</h2><p class="subtitle">Welcome in! Explore this little collection of thoughtful things, cheerful ideas and small surprises.</p>
+<label>Add Rabbi's Photo: <input type="file" accept="image/*" onchange="addProfile(event)"></label></div></div>
+<div class="thanks"><h2>Thank You, Fahima</h2><p>Thank you for being a kind and wonderful person. I created this little corner to share thoughtful things and cheerful surprises with you. I hope you enjoy exploring every part of it and that it adds a little brightness to your day.</p></div>
+<h2>A Few Little Surprises ✨</h2><div class="grid" id="grid"></div>
+<div class="photo-area"><h2>Photo Corner 📸</h2><p>Add your favorite pictures here.</p><input type="file" accept="image/*" multiple onchange="addGallery(event)"><div class="gallery" id="gallery"></div></div>
+<div class="footer">CREATED BY RABBI · ONLY FOR FAHIMA</div></div></main>
+<div class="modal" id="modal" onclick="if(event.target.id==='modal')closeCard()"><div class="scene" id="scene">
+<button class="close" onclick="closeCard()">✕ Close</button><h2 id="sceneTitle"></h2><p id="sceneText"></p><div class="art" id="art"></div>
+</div></div>
+<script>
+const SITE_PASSWORD="fahima";
+const items=[
+["🎁","Only For You","A little digital gift, prepared especially for this page.","🌹","rose"],
+["💌","A Little Note","A quiet little note, surrounded by glowing stars.","💌","letter"],
+["🌷","Flower Garden","A tiny garden where flowers bloom and petals drift.","🌸","garden"],
+["📸","Photo Moment","A frame of memories, floating gently in a dreamy space.","📷","camera"],
+["🎨","Colorful World","A swirl of color, light and playful shapes.","🎨","color"],
+["🌟","Daily Spark","A little reminder that every day can hold something bright.","✨","spark"],
+["🎵","Music Time","A dreamy music moment with notes dancing in the air.","🎶","music"],
+["🧩","Fun Corner","A playful little world of bouncing shapes and surprises.","🧩","fun"],
+["📚","Story Shelf","A tiny storybook world, waiting to be explored.","📖","book"],
+["✨","One More Thing","A sky full of stars and one final little surprise.","🌙","moon"]
+];
+const looks=[["🌹","🌸","💗","✦"],["💌","✉️","💕","✧"],["🌷","🌼","🌻","🌺"],["📷","📸","✨","▣"],["🎨","🟣","🟡","🔵"],["✨","⭐","🌟","✦"],["🎵","🎶","♫","♪"],["🧩","🔷","🟣","🟡"],["📖","📚","✧","✦"],["🌙","⭐","☄️","✦"]];
+function openSite(){if(document.getElementById("password").value===SITE_PASSWORD){welcome.classList.add("hidden");inside.classList.remove("hidden");scrollTo(0,0)}else error.textContent="Incorrect Password! Try Again."}
+const grid=document.getElementById("grid");
+items.forEach((it,i)=>{const b=document.createElement("button");b.className="tile";b.innerHTML=`<span class="emoji">${it[0]}</span>${it[1]}`;b.onclick=()=>showCard(i);grid.appendChild(b)});
+function showCard(i){const it=items[i];sceneTitle.textContent=it[1];sceneText.textContent=it[2];art.innerHTML="";
+const bg=["radial-gradient(circle,#ffd9e9,#8c5b91 70%,#211b3c)","radial-gradient(circle,#ffe8f1,#a27cc1 70%,#25213e)","radial-gradient(circle,#d9ffd9,#6b9f91 70%,#172d3a)","radial-gradient(circle,#d9f3ff,#6588b8 70%,#202746)","conic-gradient(from 30deg,#f6b5d2,#b6a5f5,#9de5e0,#ffe29a,#f6b5d2)","radial-gradient(circle,#fff5bd,#7771c4 70%,#1b1740)","radial-gradient(circle,#e1d5ff,#7859a6 70%,#1c1835)","radial-gradient(circle,#fff0c9,#dc9b79 70%,#372344)","radial-gradient(circle,#d5eaff,#6e83ba 70%,#1d2143)","radial-gradient(circle,#c5c9ff,#4d568d 70%,#11162e)"];
+scene.style.background=bg[i];
+const main=document.createElement("div");main.className="big";main.textContent=it[3];art.appendChild(main);
+if(i===0){const o=document.createElement("div");o.className="orbit";art.appendChild(o);main.className="flower"}
+if(i===1||i===8){const r=document.createElement("div");r.className="ring";art.appendChild(r)}
+for(let n=0;n<24;n++){const s=document.createElement("span");s.className=i===2||i===9?"rain":"stars";s.textContent=looks[i][n%4];s.style.left=(Math.random()*94)+"%";s.style.top=(Math.random()*90)+"%";s.style.animationDelay=(-Math.random()*5)+"s";s.style.animationDuration=(i===2||i===9?(5+Math.random()*6):(1+Math.random()*3))+"s";if(s.className==="rain"){s.style.setProperty("--x",(Math.random()*95)+"%");s.style.setProperty("--dur",(6+Math.random()*7)+"s")}art.appendChild(s)}
+for(let n=0;n<9;n++){const b=document.createElement("i");b.className="bubble";const size=20+Math.random()*65;b.style.width=size+"px";b.style.height=size+"px";b.style.left=Math.random()*90+"%";b.style.top=Math.random()*85+"%";b.style.animationDelay=(-Math.random()*5)+"s";art.appendChild(b)}
+modal.classList.add("show")}
+function closeCard(){modal.classList.remove("show")}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCard()});
+function addProfile(e){const f=e.target.files[0];if(f&&f.type.startsWith("image/"))document.getElementById("profile").src=URL.createObjectURL(f)}
+function addGallery(e){[...e.target.files].forEach(f=>{if(f.type.startsWith("image/")){const im=document.createElement("img");im.src=URL.createObjectURL(f);gallery.appendChild(im)}})}
+</script></body></html>
